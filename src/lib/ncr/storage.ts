@@ -2,16 +2,37 @@
 // browser (IndexedDB); swap these functions to move the data to a backend later.
 import { del, entries, get, set } from "idb-keyval";
 
-import { emptyMeta, type Meta, type NcrRecord } from "./types";
+import {
+  DEFAULT_CONTRACTOR,
+  DEFAULT_WORK_ACTIVITY,
+  emptyMeta,
+  type Meta,
+  type NcrRecord,
+} from "./types";
 
 const REC = "ncr:rec:";
 const META = "ncr:meta";
+// Set once the drafts saved before these defaults existed have been filled in.
+const DEFAULTS_FILLED = "ncr:flag:activity-contractor-defaults";
 
 export async function loadAll(): Promise<{ records: NcrRecord[]; meta: Meta }> {
   const all = await entries<string, unknown>();
   const records: NcrRecord[] = [];
   for (const [k, v] of all) {
     if (typeof k === "string" && k.startsWith(REC)) records.push(v as NcrRecord);
+  }
+  if (!(await get<boolean>(DEFAULTS_FILLED))) {
+    for (const [i, r] of records.entries()) {
+      if (r.status !== "draft" || (r.workActivity.trim() && r.contractor.trim())) continue;
+      const filled: NcrRecord = {
+        ...r,
+        workActivity: r.workActivity.trim() ? r.workActivity : DEFAULT_WORK_ACTIVITY,
+        contractor: r.contractor.trim() ? r.contractor : DEFAULT_CONTRACTOR,
+      };
+      records[i] = filled;
+      await set(REC + r.id, filled);
+    }
+    await set(DEFAULTS_FILLED, true);
   }
   const saved = await get<Partial<Meta>>(META);
   const base = emptyMeta();

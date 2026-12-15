@@ -132,6 +132,8 @@ export const DEFAULT_PREFIX = "MRPL-GRPL-QMS-NCR-";
 export const DEFAULT_SEQ = "008";
 export const DEFAULT_PROJECT = "Garuda & Macha 124.2 MW Solar Project";
 export const DEFAULT_LOCATION = "Gulyam Site";
+export const DEFAULT_WORK_ACTIVITY = "Pile column including cap";
+export const DEFAULT_CONTRACTOR = "WAREERTL";
 export const DEFAULT_INSTRUCTION =
   "Submit a corrective action plan and rectify all identified defects in accordance with the approved drawings.";
 
@@ -178,8 +180,8 @@ export function newRecord(meta: Meta, over: Partial<NcrRecord> = {}): NcrRecord 
     projectLocation: DEFAULT_LOCATION,
     ncNo: "",
     ncDate: "",
-    workActivity: "",
-    contractor: "",
+    workActivity: DEFAULT_WORK_ACTIVITY,
+    contractor: DEFAULT_CONTRACTOR,
     risk: "",
     drawingNo: "",
     location: "",

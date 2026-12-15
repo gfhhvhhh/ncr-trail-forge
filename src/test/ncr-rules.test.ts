@@ -75,3 +75,12 @@ describe("affected locations", () => {
     expect(affectedText(newRecord(meta, { rowNos: ["23"] }))).toBe("ROW no.-23");
   });
 });
+
+describe("new NCR defaults", () => {
+  it("starts with the standard work activity and contractor", async () => {
+    const { emptyMeta, newRecord } = await import("@/lib/ncr/types");
+    const r = newRecord(emptyMeta());
+    expect(r.workActivity).toBe("Pile column including cap");
+    expect(r.contractor).toBe("WAREERTL");
+  });
+});
