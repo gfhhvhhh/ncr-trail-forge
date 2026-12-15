@@ -10,6 +10,11 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { FilePlus2, LayoutDashboard } from "lucide-react";
+
+import { ConfirmHost } from "../components/ncr/confirm";
+import { Toaster } from "../components/ui/sonner";
+import { initStore } from "../lib/ncr/store";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -81,11 +86,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "MRPL-GRPL NCR PDF Builder" },
+      { name: "description", content: "Create, manage and export MRPL-GRPL Non-Conformance Reports as PDFs in the original NCR format." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "MRPL-GRPL NCR PDF Builder" },
+      { property: "og:description", content: "Create, manage and export MRPL-GRPL Non-Conformance Reports as PDFs in the original NCR format." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,7 +100,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -120,11 +131,53 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    initStore();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="flex min-h-screen flex-col">
+        <header className="sticky top-0 z-30 border-b border-border bg-primary text-primary-foreground">
+          <div className="mx-auto grid max-w-[1500px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5">
+            <Link to="/" className="flex min-w-0 items-center gap-3">
+              <img src="/favicon.svg" alt="" className="size-9 shrink-0 rounded-md ring-1 ring-primary-foreground/30" />
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-semibold tracking-wide sm:text-base">
+                  MRPL-GRPL NCR PDF Builder
+                </span>
+                <span className="hidden text-xs text-primary-foreground/70 sm:block">
+                  Non-Conformance Report management
+                </span>
+              </span>
+            </Link>
+            <nav className="flex shrink-0 items-center gap-1 text-sm">
+              <Link
+                to="/"
+                activeOptions={{ exact: true }}
+                className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-medium hover:bg-primary-foreground/10 data-[status=active]:bg-primary-foreground/15"
+              >
+                <LayoutDashboard className="size-4" />
+                <span className="hidden sm:inline">Dashboard</span>
+              </Link>
+              <Link
+                to="/ncr/new"
+                className="flex items-center gap-1.5 rounded-md bg-primary-foreground px-2.5 py-1.5 font-semibold text-primary hover:bg-primary-foreground/90"
+              >
+                <FilePlus2 className="size-4" />
+                <span className="hidden sm:inline">Create New NCR</span>
+                <span className="sm:hidden">New</span>
+              </Link>
+            </nav>
+          </div>
+        </header>
+        <main className="flex-1">
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+      </div>
+      <ConfirmHost />
+      <Toaster position="top-right" richColors />
     </QueryClientProvider>
   );
 }

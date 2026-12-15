@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All saved data goes through `src/lib/ncr/storage.ts` (IndexedDB via idb-keyval); UI reads it through `src/lib/ncr/store.ts`. Why: one place to swap for a backend later.
+- The NCR PDF is drawn only in `src/pdf-template/render.ts` (pdf-lib, absolute coordinates in pt on US Letter measured from the reference NCR documents); template assets such as the logo live in `src/pdf-template/`. Why: the export must match the corporate form, so layout never comes from HTML.
+- Pure rules (numbering, photo split, validation, section copy) live in `src/lib/ncr/logic.ts` with tests in `src/test/ncr-rules.test.ts`. Why: they are business rules and must stay testable without a browser.
+- pdf-lib, pdfjs-dist and jszip are loaded with dynamic `import()` from client code only. Why: they are browser-side and must stay out of the server bundle.

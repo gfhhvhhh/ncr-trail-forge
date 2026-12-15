@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NcrIdRouteImport } from './routes/ncr.$id'
+import { Route as NcrNewRouteImport } from './routes/ncr.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NcrIdRoute = NcrIdRouteImport.update({
+  id: '/ncr/$id',
+  path: '/ncr/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NcrNewRoute = NcrNewRouteImport.update({
+  id: '/ncr/new',
+  path: '/ncr/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ncr/$id': typeof NcrIdRoute
+  '/ncr/new': typeof NcrNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ncr/$id': typeof NcrIdRoute
+  '/ncr/new': typeof NcrNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ncr/$id': typeof NcrIdRoute
+  '/ncr/new': typeof NcrNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/ncr/$id' | '/ncr/new'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/ncr/$id' | '/ncr/new'
+  id: '__root__' | '/' | '/ncr/$id' | '/ncr/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NcrIdRoute: typeof NcrIdRoute
+  NcrNewRoute: typeof NcrNewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ncr/$id': {
+      id: '/ncr/$id'
+      path: '/ncr/$id'
+      fullPath: '/ncr/$id'
+      preLoaderRoute: typeof NcrIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ncr/new': {
+      id: '/ncr/new'
+      path: '/ncr/new'
+      fullPath: '/ncr/new'
+      preLoaderRoute: typeof NcrNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NcrIdRoute: NcrIdRoute,
+  NcrNewRoute: NcrNewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
