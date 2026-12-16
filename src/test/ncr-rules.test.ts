@@ -84,3 +84,19 @@ describe("new NCR defaults", () => {
     expect(r.contractor).toBe("WAREERTL");
   });
 });
+
+describe("new NCR dates", () => {
+  it("start on today's date and stay editable values", async () => {
+    const { vi } = await import("vitest");
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 16, 5, 32));
+    try {
+      const r = newRecord(emptyMeta());
+      expect(r.docDate).toBe("16-12-2026");
+      expect(r.ncDate).toBe("16.12.2026");
+      expect(newRecord(emptyMeta(), { ncDate: "01.01.2027" }).ncDate).toBe("01.01.2027");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

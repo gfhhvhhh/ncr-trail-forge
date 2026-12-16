@@ -137,6 +137,13 @@ export const DEFAULT_CONTRACTOR = "WAREERTL";
 export const DEFAULT_INSTRUCTION =
   "Submit a corrective action plan and rectify all identified defects in accordance with the approved drawings.";
 
+/** Today's date on the user's device as DD<sep>MM<sep>YYYY. */
+export function todayDate(sep: string, now: Date = new Date()): string {
+  const dd = String(now.getDate()).padStart(2, "0");
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  return [dd, mm, String(now.getFullYear())].join(sep);
+}
+
 export function uid(): string {
   return crypto.randomUUID();
 }
@@ -175,11 +182,11 @@ export function newRecord(meta: Meta, over: Partial<NcrRecord> = {}): NcrRecord 
     docSeq: DEFAULT_SEQ,
     issue: "01",
     rev: "00",
-    docDate: "05-09-2026",
+    docDate: todayDate("-"),
     projectName: DEFAULT_PROJECT,
     projectLocation: DEFAULT_LOCATION,
     ncNo: "",
-    ncDate: "",
+    ncDate: todayDate("."),
     workActivity: DEFAULT_WORK_ACTIVITY,
     contractor: DEFAULT_CONTRACTOR,
     risk: "",

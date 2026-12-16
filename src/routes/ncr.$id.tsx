@@ -310,7 +310,7 @@ function Editor() {
                   This document number is already used by another NCR. Change the number before exporting.
                 </p>
               )}
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-[6rem_6rem_minmax(0,1fr)]">
                 <Field label="Issue" htmlFor="e-issue">
                   <Input id="e-issue" value={rec.issue} onChange={(e) => update({ issue: e.target.value })} />
                 </Field>
@@ -318,7 +318,10 @@ function Editor() {
                   <Input id="e-rev" value={rec.rev} onChange={(e) => update({ rev: e.target.value })} />
                 </Field>
                 <Field label="Document date" htmlFor="e-docdate">
-                  <Input id="e-docdate" value={rec.docDate} onChange={(e) => update({ docDate: e.target.value })} />
+                  <div className="flex gap-2">
+                    <Input id="e-docdate" value={rec.docDate} onChange={(e) => update({ docDate: e.target.value })} />
+                    <Input type="date" aria-label="Pick Document date" className="w-40 shrink-0" value={dotsToIso(rec.docDate)} onChange={(e) => e.target.value && update({ docDate: isoToDots(e.target.value).replaceAll(".", "-") })} />
+                  </div>
                 </Field>
               </div>
             </Card>

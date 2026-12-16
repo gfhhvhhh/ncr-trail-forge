@@ -6,6 +6,7 @@ import {
   DEFAULT_CONTRACTOR,
   DEFAULT_WORK_ACTIVITY,
   emptyMeta,
+  todayDate,
   type Meta,
   type NcrRecord,
 } from "./types";
@@ -13,6 +14,8 @@ import {
 const REC = "ncr:rec:";
 const META = "ncr:meta";
 // Set once the drafts saved before these defaults existed have been filled in.
+// Set once the drafts saved before the dates defaulted to today have been updated.
+const DATES_FILLED = "ncr:flag:today-date-defaults";
 const DEFAULTS_FILLED = "ncr:flag:activity-contractor-defaults";
 
 export async function loadAll(): Promise<{ records: NcrRecord[]; meta: Meta }> {
@@ -33,6 +36,20 @@ export async function loadAll(): Promise<{ records: NcrRecord[]; meta: Meta }> {
       await set(REC + r.id, filled);
     }
     await set(DEFAULTS_FILLED, true);
+  }
+  if (!(await get<boolean>(DATES_FILLED))) {
+    for (const [i, r] of records.entries()) {
+      const oldDocDate = r.docDate.trim() === "" || r.docDate.trim() === "05-09-2026";
+      if (r.status !== "draft" || (!oldDocDate && r.ncDate.trim())) continue;
+      const filled: NcrRecord = {
+        ...r,
+        docDate: oldDocDate ? todayDate("-") : r.docDate,
+        ncDate: r.ncDate.trim() ? r.ncDate : todayDate("."),
+      };
+      records[i] = filled;
+      await set(REC + r.id, filled);
+    }
+    await set(DATES_FILLED, true);
   }
   const saved = await get<Partial<Meta>>(META);
   const base = emptyMeta();

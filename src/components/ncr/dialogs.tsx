@@ -171,7 +171,6 @@ export function DuplicateDialog(p: { source: NcrRecord | null; onClose: () => vo
                 docSeq: seq.trim(),
                 issue: src.issue,
                 rev: src.rev,
-                docDate: src.docDate,
                 problems: [],
               });
               const rec = copySections(src, fresh, sections);
