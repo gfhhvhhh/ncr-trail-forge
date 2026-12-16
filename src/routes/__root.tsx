@@ -88,12 +88,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "MRPL-GRPL NCR PDF Builder" },
       { name: "description", content: "Create, manage and export MRPL-GRPL Non-Conformance Reports as PDFs in the original NCR format." },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "MRPL-GRPL NCR PDF Builder" },
       { property: "og:description", content: "Create, manage and export MRPL-GRPL Non-Conformance Reports as PDFs in the original NCR format." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
